@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CODEXA</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body{
+    margin: 0;
+    height: 100vh;
+    background: radial-gradient(circle at top, #020617, #000);
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+}
+
+/* Main Card */
+.card{
+    width: 90%;
+    max-width: 800px;
+    height: 90vh;                 /* 🔥 KEY FIX */
+    background: #020617;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 0 30px #38bdf8;
+    display: flex;                /* 🔥 KEY FIX */
+    flex-direction: column;       /* 🔥 KEY FIX */
+    justify-content: space-between;/* 🔥 KEY FIX */
+    text-align: center;
+}
+
+/* Title */
+h1{
+    color: #38bdf8;
+    font-size: 48px;
+    margin: 0;
+    letter-spacing: 3px;
+}
+
+h3{
+    color: #cbd5f5;
+    margin: 10px 0 0 0;
+}
+
+/* Moving Words */
+.quote{
+    font-size: 24px;
+    font-weight: bold;
+    height: 30px;
+    overflow: hidden;
+}
+
+.words{
+    animation: slide 6s infinite;
+}
+
+.words div{
+    height: 30px;
+    color: #22d3ee;
+}
+
+@keyframes slide{
+    0% {transform: translateY(0);}
+    33% {transform: translateY(-30px);}
+    66% {transform: translateY(-60px);}
+    100% {transform: translateY(0);}
+}
+
+/* Features Box */
+.features{
+    background: black;
+    padding: 15px;
+    border-radius: 10px;
+    text-align: left;
+    color: #e5e7eb;
+    line-height: 1.6;
+    font-size: 15px;
+}
+
+/* Button */
+button{
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(90deg, #38bdf8, #818cf8);
+    color: black;
+    border: none;
+    border-radius: 10px;
+    font-size: 18px;
+    cursor: pointer;
+    box-shadow: 0 0 20px rgba(56,189,248,0.8);
+    transition: all 0.3s ease;
+}
+
+button:hover{
+    box-shadow: 0 0 35px rgba(129,140,248,1);
+    transform: scale(1.03);
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <!-- Top Section -->
+    <div>
+        <h1>CODEXA</h1>
+        <h3>AI-Powered Code Review & Rewrite Agent</h3>
+
+        <div class="quote">
+            <div class="words">
+                <div>DEBUG</div>
+                <div>LEARN</div>
+                <div>GROW</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Middle Section -->
+    <div class="features">
+        <b>Why CODEXA?</b><br>
+        ✔ Detects bugs automatically<br>
+        ✔ Generates optimized & clean code<br>
+        ✔ Provides easy explanations<br>
+        ✔ Supports multiple languages<br>
+        ✔ Predict output
+    </div>
+
+    <!-- Bottom Section -->
+    <button onclick="location.href='analyze.html'">
+        Start Coding 🚀
+    </button>
+
+</div>
+
+</body>
+</html>

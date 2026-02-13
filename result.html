@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>CODEXA | Result</title>
+<style>
+body{
+    margin:0;padding:40px 0;
+    background:radial-gradient(circle at top,#020617,#000);
+    display:flex;justify-content:center;
+    font-family:Arial;color:white;
+}
+.card{
+    width:1000px;background:#020617;
+    padding:30px;border-radius:15px;
+    box-shadow:0 0 30px #38bdf8;
+}
+pre{
+    background:black;padding:15px;
+    border-radius:10px;white-space:pre-wrap;
+}
+.buttons{
+    display:flex;gap:15px;margin-top:20px;
+}
+button{
+    flex:1;padding:12px;
+    background:linear-gradient(90deg,#38bdf8,#818cf8);
+    border:none;border-radius:10px;
+    font-size:16px;cursor:pointer;
+}
+</style>
+</head>
+<body>
+
+<div class="card">
+    <h2 style="color:#38bdf8;text-align:center">CODEXA Analysis Result</h2>
+
+    <h3>🛑 Bugs & Issues</h3>
+    <pre id="bugs">Analyzing...</pre>
+
+    <h3>✅ Fixed & Optimized Code</h3>
+    <pre id="fixed">Processing...</pre>
+
+    <h3>📤 Expected Output</h3>
+    <pre id="output">Predicting...</pre>
+
+    <div class="buttons">
+        <button onclick="location.href='analyze.html'">⬅ Back</button>
+        <button onclick="location.href='index.html'">🏠 Home</button>
+    </div>
+</div>
+
+<script>
+fetch("/analyze",{
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({
+        language:localStorage.getItem("language"),
+        code:localStorage.getItem("code")
+    })
+})
+.then(res=>res.json())
+.then(data=>{
+    bugs.innerText=data.bugs;
+    fixed.innerText=data.fixed_code;
+    output.innerText=data.output;
+});
+</script>
+
+</body>
+</html>
